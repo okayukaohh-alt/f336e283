@@ -280,6 +280,62 @@
     </div>
   </section>
 
+
+  <section class="chapter" id="feedback">
+    <div class="fb-box">
+      <p class="fb-lead serif">よかったら、感想をお聞かせください</p>
+      <p class="fb-text">9月から始めたこのjournalも、今月で4回目になりました。少しでも皆さまのお役に立てているのか、楽しんでいただけているのか、ぜひ知りたいと思っています☺️<br><span class="fb-note">タップするだけで送れます（お名前は届きません）</span></p>
+      <div class="fb-choices" id="fbChoices">
+        <button type="button" class="fb-btn" data-v="毎月楽しみにしている">🌟 毎月楽しみにしている</button>
+        <button type="button" class="fb-btn" data-v="色やコーディネートを取り入れてみた">👯‍♀️ 色やコーディネートを取り入れてみた</button>
+        <button type="button" class="fb-btn" data-v="ときどき読んでいる">📖 ときどき読んでいる</button>
+      </div>
+      <p id="fbThanks" class="fb-thanks" hidden>ありがとうございます🙏 とても励みになります。</p>
+      <div id="fbCommentWrap" class="fb-comment">
+        <label for="fbComment" class="fb-note">こんな内容も読みたい！などあればぜひ（任意）</label>
+        <textarea id="fbComment" rows="3" maxlength="500"></textarea>
+        <button type="button" class="fb-send" id="fbSend">送る</button>
+      </div>
+      <p id="fbDone" class="fb-note" hidden>コメントも届きました。ありがとうございます🎄</p>
+    </div>
+  </section>
+  <style>
+    #feedback [hidden] { display: none !important; }
+    .fb-comment { margin-top: 18px; }
+    .fb-box { background: var(--surface); border: 1px solid var(--divider); border-radius: 6px; padding: 22px 18px; }
+    .fb-lead { font-size: 16px; margin: 0 0 10px; color: var(--text); }
+    .fb-text { font-size: 13px; line-height: 1.9; color: var(--text); margin: 0 0 16px; }
+    .fb-note { font-size: 11px; color: var(--text-secondary); }
+    .fb-choices { display: flex; flex-direction: column; gap: 8px; }
+    .fb-btn, .fb-send { font: inherit; font-size: 13px; color: var(--text); background: var(--bg); border: 1px solid var(--divider); border-radius: 999px; padding: 11px 14px; text-align: left; cursor: pointer; }
+    .fb-btn:active, .fb-send:active { background: var(--placeholder-bg); }
+    .fb-thanks { font-size: 13px; margin: 0; padding: 10px 0; }
+    #fbComment { width: 100%; margin: 6px 0 8px; font: inherit; font-size: 14px; padding: 10px; border: 1px solid var(--divider); border-radius: 4px; background: var(--bg); color: var(--text); }
+    .fb-send { text-align: center; padding: 8px 22px; }
+  </style>
+  <script>
+  (function(){
+    var URL='https://docs.google.com/forms/d/e/1FAIpQLSes2HKxtZ1UsoscKAbdBIFvTzRkPjbshNQ0-ptkJbzaTYb_tA/formResponse';
+    var KEY='journal-fb-2026-12';
+    function post(name,val){ var d=new FormData(); d.append(name,val); return fetch(URL,{method:'POST',mode:'no-cors',body:d}).catch(function(){}); }
+    var choices=document.getElementById('fbChoices'), thanks=document.getElementById('fbThanks');
+    function showThanks(){ choices.hidden=true; thanks.hidden=false; }
+    try{ if(localStorage.getItem(KEY)) showThanks(); }catch(e){}
+    choices.addEventListener('click',function(e){
+      var b=e.target.closest('.fb-btn'); if(!b) return;
+      post('entry.731528685',b.getAttribute('data-v'));
+      try{ localStorage.setItem(KEY,'1'); }catch(e){}
+      showThanks();
+    });
+    document.getElementById('fbSend').addEventListener('click',function(){
+      var t=document.getElementById('fbComment').value.trim(); if(!t) return;
+      post('entry.1601910790',t);
+      document.getElementById('fbCommentWrap').hidden=true;
+      document.getElementById('fbDone').hidden=false;
+    });
+  })();
+  </script>
+
   <div class="divider" style="margin-top:48px;"></div>
   <div class="closing">
     <p class="msg">読んでくださりありがとうございます。<br>また次号でお会いしましょう。</p>
@@ -289,4 +345,4 @@
 
 </div>
 
-</body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="75eede43-2422-44a4-bf5e-77c6bde3e0e8" data-app-host="app.netlify.com" data-account-tier="free"></script>
+</body></html>
